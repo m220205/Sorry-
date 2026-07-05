@@ -1,445 +1,442 @@
-<!DOCTYPE html>
-<html lang="ta">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anu - Sorry & Proposal</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;600;700&display=swap');
+<!DOCTYPE html>  <html lang="ta">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Anu - Sorry & Proposal</title>  
+    <style>  
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;600;700&display=swap');  * {  
+        margin: 0;  
+        padding: 0;  
+        box-sizing: border-box;  
+        font-family: 'Baloo Thambi 2', cursive, sans-serif;  
+    }  
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Baloo Thambi 2', cursive, sans-serif;
-        }
+    body {  
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);  
+        background-size: 200% 200%;  
+        animation: gradientBG 10s ease infinite;  
+        min-height: 100vh;  
+        display: flex;  
+        justify-content: center;  
+        align-items: center;  
+        overflow: hidden;  
+        position: relative;  
+        color: #333;  
+    }  
 
-        body {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
-            background-size: 200% 200%;
-            animation: gradientBG 10s ease infinite;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-            color: #333;
-        }
+    @keyframes gradientBG {  
+        0% { background-position: 0% 50%; }  
+        50% { background-position: 100% 50%; }  
+        100% { background-position: 0% 50%; }  
+    }  
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    /* Background Particles / Hearts */  
+    #particles-bg {  
+        position: absolute;  
+        top: 0; left: 0; width: 100%; height: 100%;  
+        pointer-events: none;  
+        z-index: 0;  
+    }  
 
-        /* Background Particles / Hearts */
-        #particles-bg {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
+    .bg-heart {  
+        position: absolute;  
+        color: rgba(255, 255, 255, 0.4);  
+        font-size: 20px;  
+        animation: float 6s linear infinite;  
+        bottom: -50px;  
+    }  
 
-        .bg-heart {
-            position: absolute;
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 20px;
-            animation: float 6s linear infinite;
-            bottom: -50px;
-        }
+    @keyframes float {  
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }  
+        100% { transform: translateY(-110vh) scale(1.5) rotate(360deg); opacity: 0; }  
+    }  
 
-        @keyframes float {
-            0% { transform: translateY(0) scale(1); opacity: 0.8; }
-            100% { transform: translateY(-110vh) scale(1.5) rotate(360deg); opacity: 0; }
-        }
+    /* Glassmorphism Container */  
+    .glass-card {  
+        background: rgba(255, 255, 255, 0.25);  
+        backdrop-filter: blur(15px);  
+        -webkit-backdrop-filter: blur(15px);  
+        border: 1px solid rgba(255, 255, 255, 0.3);  
+        border-radius: 20px;  
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);  
+        width: 90%;  
+        max-width: 500px;  
+        padding: 40px 30px;  
+        text-align: center;  
+        z-index: 10;  
+        position: absolute;  
+        opacity: 0;  
+        transform: scale(0.9) translateY(20px);  
+        pointer-events: none;  
+        transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);  
+    }  
 
-        /* Glassmorphism Container */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
-            width: 90%;
-            max-width: 500px;
-            padding: 40px 30px;
-            text-align: center;
-            z-index: 10;
-            position: absolute;
-            opacity: 0;
-            transform: scale(0.9) translateY(20px);
-            pointer-events: none;
-            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
+    .glass-card.active {  
+        opacity: 1;  
+        transform: scale(1) translateY(0);  
+        pointer-events: auto;  
+    }  
 
-        .glass-card.active {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            pointer-events: auto;
-        }
+    h1 {  
+        color: #ff477e;  
+        font-size: 2.5rem;  
+        margin-bottom: 10px;  
+        text-shadow: 2px 2px 4px rgba(255,255,255,0.5);  
+    }  
 
-        h1 {
-            color: #ff477e;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
-        }
+    p {  
+        font-size: 1.2rem;  
+        line-height: 1.6;  
+        margin-bottom: 25px;  
+        color: #444;  
+    }  
 
-        p {
-            font-size: 1.2rem;
-            line-height: 1.6;
-            margin-bottom: 25px;
-            color: #444;
-        }
+    /* Form Elements */  
+    input[type="text"] {  
+        width: 100%;  
+        padding: 12px 15px;  
+        margin-bottom: 20px;  
+        border: 2px solid rgba(255,255,255,0.5);  
+        border-radius: 10px;  
+        background: rgba(255, 255, 255, 0.5);  
+        font-size: 1rem;  
+        outline: none;  
+        transition: 0.3s;  
+    }  
+      
+    input[type="text"]:focus {  
+        background: rgba(255, 255, 255, 0.8);  
+        border-color: #ff477e;  
+        box-shadow: 0 0 10px rgba(255, 71, 126, 0.3);  
+    }  
 
-        /* Form Elements */
-        input[type="text"] {
-            width: 100%;
-            padding: 12px 15px;
-            margin-bottom: 20px;
-            border: 2px solid rgba(255,255,255,0.5);
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.5);
-            font-size: 1rem;
-            outline: none;
-            transition: 0.3s;
-        }
-        
-        input[type="text"]:focus {
-            background: rgba(255, 255, 255, 0.8);
-            border-color: #ff477e;
-            box-shadow: 0 0 10px rgba(255, 71, 126, 0.3);
-        }
+    button {  
+        background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);  
+        border: none;  
+        padding: 12px 30px;  
+        border-radius: 25px;  
+        color: white;  
+        font-size: 1.1rem;  
+        font-weight: 600;  
+        cursor: pointer;  
+        box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);  
+        transition: all 0.3s ease;  
+        margin: 5px;  
+    }  
 
-        button {
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
-            transition: all 0.3s ease;
-            margin: 5px;
-        }
+    button:hover {  
+        transform: translateY(-3px) scale(1.05);  
+        box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6);  
+    }  
 
-        button:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6);
-        }
+    button:active {  
+        transform: translateY(1px);  
+    }  
 
-        button:active {
-            transform: translateY(1px);
-        }
+    .btn-outline {  
+        background: transparent;  
+        border: 2px solid #ff758c;  
+        color: #ff758c;  
+    }  
 
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #ff758c;
-            color: #ff758c;
-        }
+    .btn-outline:hover {  
+        background: #ff758c;  
+        color: white;  
+    }  
 
-        .btn-outline:hover {
-            background: #ff758c;
-            color: white;
-        }
+    /* Typewriter Cursor */  
+    .cursor {  
+        display: inline-block;  
+        width: 2px;  
+        height: 1.2rem;  
+        background-color: #ff477e;  
+        animation: blink 0.7s infinite;  
+        vertical-align: middle;  
+    }  
 
-        /* Typewriter Cursor */
-        .cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.2rem;
-            background-color: #ff477e;
-            animation: blink 0.7s infinite;
-            vertical-align: middle;
-        }
+    @keyframes blink {  
+        0%, 100% { opacity: 1; }  
+        50% { opacity: 0; }  
+    }  
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
+    /* Music Button */  
+    #music-btn {  
+        position: fixed;  
+        top: 20px;  
+        right: 20px;  
+        background: rgba(255,255,255,0.3);  
+        backdrop-filter: blur(10px);  
+        border: 1px solid rgba(255,255,255,0.4);  
+        padding: 10px 15px;  
+        border-radius: 20px;  
+        z-index: 100;  
+        font-size: 0.9rem;  
+        color: #333;  
+    }  
 
-        /* Music Button */
-        #music-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(255,255,255,0.3);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.4);
-            padding: 10px 15px;
-            border-radius: 20px;
-            z-index: 100;
-            font-size: 0.9rem;
-            color: #333;
-        }
+    /* Confetti / Explosion */  
+    .explosion-particle {  
+        position: fixed;  
+        pointer-events: none;  
+        z-index: 999;  
+        animation: fall linear forwards;  
+    }  
 
-        /* Confetti / Explosion */
-        .explosion-particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 999;
-            animation: fall linear forwards;
-        }
+    @keyframes fall {  
+        to { transform: translateY(100vh) rotate(720deg); }  
+    }  
 
-        @keyframes fall {
-            to { transform: translateY(100vh) rotate(720deg); }
-        }
+    .sad-animation {  
+        animation: sadShake 3s ease-in-out infinite;  
+    }  
 
-        .sad-animation {
-            animation: sadShake 3s ease-in-out infinite;
-        }
+    @keyframes sadShake {  
+        0%, 100% { transform: translateX(0); }  
+        25% { transform: translateX(-5px); }  
+        75% { transform: translateX(5px); }  
+    }  
+      
+    .error-msg {  
+        color: #e63946;  
+        font-size: 0.9rem;  
+        margin-top: -15px;  
+        margin-bottom: 15px;  
+        display: none;  
+    }  
 
-        @keyframes sadShake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
-        }
-        
-        .error-msg {
-            color: #e63946;
-            font-size: 0.9rem;
-            margin-top: -15px;
-            margin-bottom: 15px;
-            display: none;
-        }
+</style>
 
-    </style>
-</head>
-<body>
+</head>  
+<body>  <div id="particles-bg"></div>  
 
-    <div id="particles-bg"></div>
+<button id="music-btn" onclick="toggleMusic()">🎵 Play Music</button>  
+<audio id="bg-music" loop>  
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_968e7d2066.mp3?filename=romantic-acoustic-guitar-111031.mp3" type="audio/mpeg">  
+</audio>  
 
-    <button id="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
-    <audio id="bg-music" loop>
-        <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_968e7d2066.mp3?filename=romantic-acoustic-guitar-111031.mp3" type="audio/mpeg">
-    </audio>
+<!-- Screen 1: Welcome -->  
+<div class="glass-card active" id="screen-welcome">  
+    <h1>அனு ❤️</h1>  
+    <p>உனக்காக உருவாக்கப்பட்ட ஒரு சிறிய தளம்...</p>  
+    <button onclick="goToScreen('screen-welcome-letter')">தொடங்கலாம்</button>  
+</div>  
 
-    <!-- Screen 1: Welcome -->
-    <div class="glass-card active" id="screen-welcome">
-        <h1>அனு ❤️</h1>
-        <p>உனக்காக உருவாக்கப்பட்ட ஒரு சிறிய தளம்...</p>
-        <button onclick="goToScreen('screen-welcome-letter')">தொடங்கலாம்</button>
-    </div>
+<!-- Screen 2: Welcome Letter -->  
+<div class="glass-card" id="screen-welcome-letter">  
+    <h1>அன்புள்ள அனு...</h1>  
+    <p id="typewriter-text-1"></p><span class="cursor"></span>  
+    <div style="margin-top: 20px; display: none;" id="btn-next-1">  
+        <button onclick="goToScreen('screen-sorry-letter')">அடுத்து</button>  
+    </div>  
+</div>  
 
-    <!-- Screen 2: Welcome Letter -->
-    <div class="glass-card" id="screen-welcome-letter">
-        <h1>அன்புள்ள அனு...</h1>
-        <p id="typewriter-text-1"></p><span class="cursor"></span>
-        <div style="margin-top: 20px; display: none;" id="btn-next-1">
-            <button onclick="goToScreen('screen-sorry-letter')">அடுத்து</button>
-        </div>
-    </div>
+<!-- Screen 3: Sorry Letter -->  
+<div class="glass-card" id="screen-sorry-letter">  
+    <h1>என்னை மன்னித்துவிடு 🥺</h1>  
+    <p id="typewriter-text-2"></p><span class="cursor" id="cursor-2"></span>  
+    <div style="margin-top: 20px; display: none;" id="btn-next-2">  
+        <button onclick="goToScreen('screen-q1')">அடுத்து</button>  
+    </div>  
+</div>  
 
-    <!-- Screen 3: Sorry Letter -->
-    <div class="glass-card" id="screen-sorry-letter">
-        <h1>என்னை மன்னித்துவிடு 🥺</h1>
-        <p id="typewriter-text-2"></p><span class="cursor" id="cursor-2"></span>
-        <div style="margin-top: 20px; display: none;" id="btn-next-2">
-            <button onclick="goToScreen('screen-q1')">அடுத்து</button>
-        </div>
-    </div>
+<!-- Screen 4: Question 1 -->  
+<div class="glass-card" id="screen-q1">  
+    <h1>கேள்வி 1</h1>  
+    <p>உண்மையாகச் சொல், என் மேல் உனக்கு கோபமா?</p>  
+    <input type="text" id="ans-q1" placeholder="உன் பதிலை இங்கே எழுது...">  
+    <div class="error-msg" id="err-q1">தயவுசெய்து பதிலை எழுதவும்!</div>  
+    <button onclick="validateAndNext('ans-q1', 'err-q1', 'screen-q2')">சேமித்து தொடர</button>  
+</div>  
 
-    <!-- Screen 4: Question 1 -->
-    <div class="glass-card" id="screen-q1">
-        <h1>கேள்வி 1</h1>
-        <p>உண்மையாகச் சொல், என் மேல் உனக்கு கோபமா?</p>
-        <input type="text" id="ans-q1" placeholder="உன் பதிலை இங்கே எழுது...">
-        <div class="error-msg" id="err-q1">தயவுசெய்து பதிலை எழுதவும்!</div>
-        <button onclick="validateAndNext('ans-q1', 'err-q1', 'screen-q2')">சேமித்து தொடர</button>
-    </div>
+<!-- Screen 5: Question 2 -->  
+<div class="glass-card" id="screen-q2">  
+    <h1>கேள்வி 2</h1>  
+    <p>என் தவறுகளை மறந்து என்னை மன்னிக்க முடியுமா?</p>  
+    <input type="text" id="ans-q2" placeholder="உன் பதிலை இங்கே எழுது...">  
+    <div class="error-msg" id="err-q2">தயவுசெய்து பதிலை எழுதவும்!</div>  
+    <button onclick="validateAndNext('ans-q2', 'err-q2', 'screen-q3')">சேமித்து தொடர</button>  
+</div>  
 
-    <!-- Screen 5: Question 2 -->
-    <div class="glass-card" id="screen-q2">
-        <h1>கேள்வி 2</h1>
-        <p>என் தவறுகளை மறந்து என்னை மன்னிக்க முடியுமா?</p>
-        <input type="text" id="ans-q2" placeholder="உன் பதிலை இங்கே எழுது...">
-        <div class="error-msg" id="err-q2">தயவுசெய்து பதிலை எழுதவும்!</div>
-        <button onclick="validateAndNext('ans-q2', 'err-q2', 'screen-q3')">சேமித்து தொடர</button>
-    </div>
+<!-- Screen 6: Question 3 -->  
+<div class="glass-card" id="screen-q3">  
+    <h1>கேள்வி 3</h1>  
+    <p>நாம் மீண்டும் பழையபடி மகிழ்ச்சியாக இருக்கலாமா?</p>  
+    <button onclick="goToScreen('screen-thankyou')">ஆம், நிச்சயம்! ❤️</button>  
+    <button class="btn-outline" onclick="goToScreen('screen-thankyou')">இல்லை 😔</button>  
+</div>  
 
-    <!-- Screen 6: Question 3 -->
-    <div class="glass-card" id="screen-q3">
-        <h1>கேள்வி 3</h1>
-        <p>நாம் மீண்டும் பழையபடி மகிழ்ச்சியாக இருக்கலாமா?</p>
-        <button onclick="goToScreen('screen-thankyou')">ஆம், நிச்சயம்! ❤️</button>
-        <button class="btn-outline" onclick="goToScreen('screen-thankyou')">இல்லை 😔</button>
-    </div>
+<!-- Screen 7: Thank You -->  
+<div class="glass-card" id="screen-thankyou">  
+    <h1>நன்றி! ✨</h1>  
+    <p>உன் உண்மையான பதில்களுக்கு மிக்க நன்றி. ஆனால் நான் உன்னிடம் ஒன்று கேட்க வேண்டும்...</p>  
+    <button onclick="goToScreen('screen-proposal')">அது என்ன?</button>  
+</div>  
 
-    <!-- Screen 7: Thank You -->
-    <div class="glass-card" id="screen-thankyou">
-        <h1>நன்றி! ✨</h1>
-        <p>உன் உண்மையான பதில்களுக்கு மிக்க நன்றி. ஆனால் நான் உன்னிடம் ஒன்று கேட்க வேண்டும்...</p>
-        <button onclick="goToScreen('screen-proposal')">அது என்ன?</button>
-    </div>
+<!-- Screen 8: Final Proposal -->  
+<div class="glass-card" id="screen-proposal">  
+    <h1 style="font-size: 2.2rem;">Will you be mine forever? 💍</h1>  
+    <p>என் வாழ்நாள் முழுவதும் உன்னை நேசிக்க என்னை அனுமதிப்பாயா?</p>  
+    <button onclick="showEnding('yes')">YES! 🥰</button>  
+    <button class="btn-outline" onclick="showEnding('no')" id="no-btn">No 💔</button>  
+</div>  
 
-    <!-- Screen 8: Final Proposal -->
-    <div class="glass-card" id="screen-proposal">
-        <h1 style="font-size: 2.2rem;">Will you be mine forever? 💍</h1>
-        <p>என் வாழ்நாள் முழுவதும் உன்னை நேசிக்க என்னை அனுமதிப்பாயா?</p>
-        <button onclick="showEnding('yes')">YES! 🥰</button>
-        <button class="btn-outline" onclick="showEnding('no')" id="no-btn">No 💔</button>
-    </div>
+<!-- Screen 9: YES Ending -->  
+<div class="glass-card" id="screen-yes">  
+    <h1>மிக்க நன்றி! 🎉❤️</h1>  
+    <p>இந்த நாளை என்னால் மறக்கவே முடியாது. என் வாழ்நாள் முழுவதும் உன்னை மகிழ்ச்சியாகப் பார்த்துக்கொள்வேன்!</p>  
+    <h2>ஐ லவ் யூ அனு!</h2>  
+</div>  
 
-    <!-- Screen 9: YES Ending -->
-    <div class="glass-card" id="screen-yes">
-        <h1>மிக்க நன்றி! 🎉❤️</h1>
-        <p>இந்த நாளை என்னால் மறக்கவே முடியாது. என் வாழ்நாள் முழுவதும் உன்னை மகிழ்ச்சியாகப் பார்த்துக்கொள்வேன்!</p>
-        <h2>ஐ லவ் யூ அனு!</h2>
-    </div>
+<!-- Screen 10: NO Ending -->  
+<div class="glass-card sad-animation" id="screen-no">  
+    <h1 style="color: #666;">பரவாயில்லை... 🥀</h1>  
+    <p style="color: #555;">உன் முடிவை நான் மனதார மதிக்கிறேன். நீ எங்கு இருந்தாலும், யாருடன் இருந்தாலும் எப்போதும் மகிழ்ச்சியாக இருக்க வேண்டும் என்று நான் கடவுளை பிரார்த்திக்கிறேன்.</p>  
+    <p>நட்புடன் விடைபெறுகிறேன்...</p>  
+</div>  
 
-    <!-- Screen 10: NO Ending -->
-    <div class="glass-card sad-animation" id="screen-no">
-        <h1 style="color: #666;">பரவாயில்லை... 🥀</h1>
-        <p style="color: #555;">உன் முடிவை நான் மனதார மதிக்கிறேன். நீ எங்கு இருந்தாலும், யாருடன் இருந்தாலும் எப்போதும் மகிழ்ச்சியாக இருக்க வேண்டும் என்று நான் கடவுளை பிரார்த்திக்கிறேன்.</p>
-        <p>நட்புடன் விடைபெறுகிறேன்...</p>
-    </div>
+<script>  
+    // Data storage  
+    let userAnswers = {};  
+      
+    // Background Particles (Hearts)  
+    function createBackgroundHearts() {  
+        const container = document.getElementById('particles-bg');  
+        const hearts = ['❤️', '💖', '✨', '🌸'];  
+        setInterval(() => {  
+            const heart = document.createElement('div');  
+            heart.className = 'bg-heart';  
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];  
+            heart.style.left = Math.random() * 100 + 'vw';  
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';  
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';  
+            container.appendChild(heart);  
+            setTimeout(() => heart.remove(), 10000);  
+        }, 800);  
+    }  
+    createBackgroundHearts();  
 
-    <script>
-        // Data storage
-        let userAnswers = {};
-        
-        // Background Particles (Hearts)
-        function createBackgroundHearts() {
-            const container = document.getElementById('particles-bg');
-            const hearts = ['❤️', '💖', '✨', '🌸'];
-            setInterval(() => {
-                const heart = document.createElement('div');
-                heart.className = 'bg-heart';
-                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
-                heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
-                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
-                container.appendChild(heart);
-                setTimeout(() => heart.remove(), 10000);
-            }, 800);
-        }
-        createBackgroundHearts();
+    // Music Control  
+    let musicPlaying = false;  
+    const bgMusic = document.getElementById('bg-music');  
+    const musicBtn = document.getElementById('music-btn');  
 
-        // Music Control
-        let musicPlaying = false;
-        const bgMusic = document.getElementById('bg-music');
-        const musicBtn = document.getElementById('music-btn');
+    function toggleMusic() {  
+        if (musicPlaying) {  
+            bgMusic.pause();  
+            musicBtn.innerText = '🎵 Play Music';  
+        } else {  
+            bgMusic.play().catch(e => console.log("Audio autoplay blocked by browser"));  
+            musicBtn.innerText = '🔇 Pause Music';  
+        }  
+        musicPlaying = !musicPlaying;  
+    }  
 
-        function toggleMusic() {
-            if (musicPlaying) {
-                bgMusic.pause();
-                musicBtn.innerText = '🎵 Play Music';
-            } else {
-                bgMusic.play().catch(e => console.log("Audio autoplay blocked by browser"));
-                musicBtn.innerText = '🔇 Pause Music';
-            }
-            musicPlaying = !musicPlaying;
-        }
+    // Screen Navigation  
+    function goToScreen(screenId) {  
+        document.querySelectorAll('.glass-card').forEach(card => {  
+            card.classList.remove('active');  
+        });  
+        const nextScreen = document.getElementById(screenId);  
+        nextScreen.classList.add('active');  
 
-        // Screen Navigation
-        function goToScreen(screenId) {
-            document.querySelectorAll('.glass-card').forEach(card => {
-                card.classList.remove('active');
-            });
-            const nextScreen = document.getElementById(screenId);
-            nextScreen.classList.add('active');
+        // Trigger Typewriter effects based on screen  
+        if (screenId === 'screen-welcome-letter') {  
+            typeWriter("சில நேரங்களில் நான் செய்த தவறுகள் உன்னை காயப்படுத்தியிருக்கலாம். அதற்காக என் மனமார்ந்த மன்னிப்பை இங்கு கேட்கிறேன்...", 'typewriter-text-1', 70, () => {  
+                document.getElementById('btn-next-1').style.display = 'block';  
+            });  
+        } else if (screenId === 'screen-sorry-letter') {  
+            document.querySelector('#screen-welcome-letter .cursor').style.display = 'none';  
+            typeWriter("என் சிறு தவறுகளை மறந்து என்னை மன்னித்துவிடு. நீ இல்லாமல் என் நாட்கள் முழுமையடைவதில்லை. உன்னுடைய சிரிப்பு மட்டுமே என் உலகத்தை அழகாக்குகிறது...", 'typewriter-text-2', 70, () => {  
+                document.getElementById('btn-next-2').style.display = 'block';  
+            });  
+        }  
+    }  
 
-            // Trigger Typewriter effects based on screen
-            if (screenId === 'screen-welcome-letter') {
-                typeWriter("சில நேரங்களில் நான் செய்த தவறுகள் உன்னை காயப்படுத்தியிருக்கலாம். அதற்காக என் மனமார்ந்த மன்னிப்பை இங்கு கேட்கிறேன்...", 'typewriter-text-1', 70, () => {
-                    document.getElementById('btn-next-1').style.display = 'block';
-                });
-            } else if (screenId === 'screen-sorry-letter') {
-                document.querySelector('#screen-welcome-letter .cursor').style.display = 'none';
-                typeWriter("என் சிறு தவறுகளை மறந்து என்னை மன்னித்துவிடு. நீ இல்லாமல் என் நாட்கள் முழுமையடைவதில்லை. உன்னுடைய சிரிப்பு மட்டுமே என் உலகத்தை அழகாக்குகிறது...", 'typewriter-text-2', 70, () => {
-                    document.getElementById('btn-next-2').style.display = 'block';
-                });
-            }
-        }
+    // Validation for Inputs  
+    function validateAndNext(inputId, errorId, nextScreenId) {  
+        const val = document.getElementById(inputId).value.trim();  
+        const errorElement = document.getElementById(errorId);  
+          
+        if (val === "") {  
+            errorElement.style.display = 'block';  
+            // Shake animation for error  
+            const card = errorElement.parentElement;  
+            card.style.transform = 'translateX(-10px)';  
+            setTimeout(() => card.style.transform = 'translateX(10px)', 100);  
+            setTimeout(() => card.style.transform = 'translateX(-10px)', 200);  
+            setTimeout(() => card.style.transform = 'scale(1) translateY(0)', 300);  
+        } else {  
+            errorElement.style.display = 'none';  
+            userAnswers[inputId] = val; // Save answer  
+            goToScreen(nextScreenId);  
+        }  
+    }  
 
-        // Validation for Inputs
-        function validateAndNext(inputId, errorId, nextScreenId) {
-            const val = document.getElementById(inputId).value.trim();
-            const errorElement = document.getElementById(errorId);
-            
-            if (val === "") {
-                errorElement.style.display = 'block';
-                // Shake animation for error
-                const card = errorElement.parentElement;
-                card.style.transform = 'translateX(-10px)';
-                setTimeout(() => card.style.transform = 'translateX(10px)', 100);
-                setTimeout(() => card.style.transform = 'translateX(-10px)', 200);
-                setTimeout(() => card.style.transform = 'scale(1) translateY(0)', 300);
-            } else {
-                errorElement.style.display = 'none';
-                userAnswers[inputId] = val; // Save answer
-                goToScreen(nextScreenId);
-            }
-        }
+    // Typewriter Effect  
+    function typeWriter(text, elementId, speed, callback) {  
+        const element = document.getElementById(elementId);  
+        element.innerHTML = "";  
+        let i = 0;  
+        function type() {  
+            if (i < text.length) {  
+                element.innerHTML += text.charAt(i);  
+                i++;  
+                setTimeout(type, speed);  
+            } else if (callback) {  
+                callback();  
+            }  
+        }  
+        type();  
+    }  
 
-        // Typewriter Effect
-        function typeWriter(text, elementId, speed, callback) {
-            const element = document.getElementById(elementId);
-            element.innerHTML = "";
-            let i = 0;
-            function type() {
-                if (i < text.length) {
-                    element.innerHTML += text.charAt(i);
-                    i++;
-                    setTimeout(type, speed);
-                } else if (callback) {
-                    callback();
-                }
-            }
-            type();
-        }
+    // Final Endings  
+    function showEnding(type) {  
+        if (type === 'yes') {  
+            goToScreen('screen-yes');  
+            createExplosion();  
+        } else {  
+            goToScreen('screen-no');  
+        }  
+    }  
 
-        // Final Endings
-        function showEnding(type) {
-            if (type === 'yes') {
-                goToScreen('screen-yes');
-                createExplosion();
-            } else {
-                goToScreen('screen-no');
-            }
-        }
+    // Confetti & Heart Explosion  
+    function createExplosion() {  
+        const colors = ['#ff477e', '#ff758c', '#ff7eb3', '#fecfef'];  
+        const shapes = ['❤️', '✨', '🎉', '💖'];  
+          
+        for (let i = 0; i < 100; i++) {  
+            const particle = document.createElement('div');  
+            particle.className = 'explosion-particle';  
+            particle.innerText = shapes[Math.floor(Math.random() * shapes.length)];  
+              
+            // Random position & animation  
+            particle.style.left = Math.random() * 100 + 'vw';  
+            particle.style.top = '-10vh';  
+            particle.style.fontSize = (Math.random() * 20 + 10) + 'px';  
+            particle.style.color = colors[Math.floor(Math.random() * colors.length)];  
+              
+            const duration = Math.random() * 3 + 2;  
+            particle.style.animationDuration = duration + 's';  
+              
+            document.body.appendChild(particle);  
+              
+            setTimeout(() => particle.remove(), duration * 1000);  
+        }  
+    }  
 
-        // Confetti & Heart Explosion
-        function createExplosion() {
-            const colors = ['#ff477e', '#ff758c', '#ff7eb3', '#fecfef'];
-            const shapes = ['❤️', '✨', '🎉', '💖'];
-            
-            for (let i = 0; i < 100; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'explosion-particle';
-                particle.innerText = shapes[Math.floor(Math.random() * shapes.length)];
-                
-                // Random position & animation
-                particle.style.left = Math.random() * 100 + 'vw';
-                particle.style.top = '-10vh';
-                particle.style.fontSize = (Math.random() * 20 + 10) + 'px';
-                particle.style.color = colors[Math.floor(Math.random() * colors.length)];
-                
-                const duration = Math.random() * 3 + 2;
-                particle.style.animationDuration = duration + 's';
-                
-                document.body.appendChild(particle);
-                
-                setTimeout(() => particle.remove(), duration * 1000);
-            }
-        }
+    // Make NO button run away playfully on Final Proposal (Optional interaction)  
+    const noBtn = document.getElementById('no-btn');  
+    let hoverCount = 0;  
+    noBtn.addEventListener('mouseover', () => {  
+        if (hoverCount < 3) {  
+            const x = Math.random() * (window.innerWidth - 100) - (window.innerWidth/2 - 50);  
+            const y = Math.random() * (window.innerHeight - 50) - (window.innerHeight/2 - 25);  
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;  
+            hoverCount++;  
+        }  
+    });  
 
-        // Make NO button run away playfully on Final Proposal (Optional interaction)
-        const noBtn = document.getElementById('no-btn');
-        let hoverCount = 0;
-        noBtn.addEventListener('mouseover', () => {
-            if (hoverCount < 3) {
-                const x = Math.random() * (window.innerWidth - 100) - (window.innerWidth/2 - 50);
-                const y = Math.random() * (window.innerHeight - 50) - (window.innerHeight/2 - 25);
-                noBtn.style.transform = `translate(${x}px, ${y}px)`;
-                hoverCount++;
-            }
-        });
+</script>
 
-    </script>
-</body>
-</html>
+</body>  
+</html>  
